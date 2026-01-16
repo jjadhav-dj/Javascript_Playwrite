@@ -11,7 +11,6 @@ console.log(await page.title());
 await page.locator("input#userName").fill("user1");
 await page.locator()
 
-
 });
 
 test('second test case', async ({ page})=>

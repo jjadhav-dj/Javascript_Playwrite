@@ -15,7 +15,6 @@ await page.locator("#signInBtn").click();
 console.log(await page.locator("[style*='block']").textContent());
 await expect(page.locator("[style*='block']").textContent("Incorrect"));
 
-
 });
 
 test('second test case', async ({ page})=>
