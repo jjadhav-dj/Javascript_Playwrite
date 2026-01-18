@@ -21,5 +21,4 @@ console.log(await page.title());
 await expect(page).toHaveTitle("Google");
 
 
-
 });

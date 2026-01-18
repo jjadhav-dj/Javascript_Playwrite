@@ -2,28 +2,38 @@ const {test, expect} = require('@playwright/test');
 
 test.only('First test case', async ({browser})=>
 {
+ 
 const contex = await browser.newContext();
-const page = await contex.newPage();
-// await page.goto('https://www.google.com/');
+const page = await contex.newPage();   
+
+const userName = page.locator("input#username");
+const signInBtn = page.locator("#signInBtn");
+const password = page.locator("input#password");
+
 await page.goto('https://rahulshettyacademy.com/loginpagePractise');
 console.log(await page.title());
-await page.locator("input#username").fill("rahulshettyacademy");
-await page.locator("input#password").fill("pass@123");
-// await page.locator("text=' User'").click();
-// await page.locator("#terms").click();
-await page.locator("#signInBtn").click();
+
+await userName.fill("rahulshettyacademy");
+await password.fill("password");
+await signInBtn.click();
 console.log(await page.locator("[style*='block']").textContent());
-await expect(page.locator("[style*='block']").textContent("Incorrect"));
+    expect(page.locator("[style*='block']").textContent("Incorrect"));
+
+await password.fill("");
+await page.locator("input#password").fill("learning");
+await signInBtn.click();
+console.log(await page.locator(".card-body a").first().textContent());
+console.log(await page.locator(".card-body a").nth(1).textContent());
+console.log(await page.locator(".card-body a").last().textContent());
 
 });
 
-test('second test case', async ({ page})=>
-{
+// test('second test case', async ({ page})=>
+// {
 
-await page.goto('https://www.google.com/');
-console.log(await page.title());
-await expect(page).toHaveTitle("Google");
+// await page.goto('https://www.google.com/');
+// console.log(await page.title());
+// await expect(page).toHaveTitle("Google");
 
 
-
-});
+// });
