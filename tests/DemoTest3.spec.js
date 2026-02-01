@@ -25,18 +25,17 @@ const LoginButn = page.locator(':text("Login")');
 await page.goto('https://rahulshettyacademy.com/client/#/auth/login');
 console.log(await page.title());
 
-// await registerLink.click();
-// await firstName.fill("userjs2");
-// await lastName.fill("jadhav2");
-// await email.fill("userjs2@gmail.com");
-// await phone.fill("1234567000");
-// await occupation.selectOption("Engineer");
-// await gender.check();
-// await loginPassword.fill("Admin@123");
-// await confirmPass.fill("Admin@123");
-// await ageCheck.check();
-// await LoginButn.click();
-
+await registerLink.click();
+await firstName.fill("userjs2");
+await lastName.fill("jadhav2");
+await email.fill("userjs2@gmail.com");
+await phone.fill("1234567000");
+await occupation.selectOption("Engineer");
+await gender.check();
+await loginPassword.fill("Admin@123");
+await confirmPass.fill("Admin@123");
+await ageCheck.check();
+await LoginButn.click();
 
 
 await userName.fill("userjs1@gmail.com");

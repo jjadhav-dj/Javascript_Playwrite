@@ -28,7 +28,6 @@ console.log(await CartTitle.nth(1).textContent());
 console.log(await CartTitle.last().textContent());
 const allPageTitles =await CartTitle.allTextContents();
 console.log(allPageTitles);
-
 });
 
 // test('second test case', async ({ page})=>
